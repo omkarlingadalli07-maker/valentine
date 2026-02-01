@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff9acb, #ff6fae, #ffc1dc);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .card {
+        width: 360px;
+        padding: 30px;
+        background: rgba(255, 255, 255, 0.18);
+        backdrop-filter: blur(12px);
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        animation: fadeIn 1.2s ease;
+    }
+
+    h1 {
+        color: #fff;
+        font-size: 2.1rem;
+        margin-bottom: 25px;
+        animation: floatText 3s ease-in-out infinite;
+    }
+
+    .btn-area {
+        position: relative;
+        height: 80px;
+        margin-top: 20px;
+    }
+
+    button {
+        padding: 14px 32px;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background: #ff2f92;
+        color: white;
+        box-shadow: 0 10px 20px rgba(255,47,146,0.4);
+    }
+
+    #yesBtn:hover {
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        background: white;
+        color: #ff2f92;
+        font-weight: bold;
+        position: absolute;
+        left: 190px;
+        top: 0;
+    }
+
+    .result {
+        display: none;
+        margin-top: 20px;
+        animation: fadeIn 1s ease;
+    }
+
+    .result img {
+        width: 100%;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .caption {
+        margin-top: 12px;
+        font-size: 1.3rem;
+        color: white;
+        font-weight: 600;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes floatText {
+        0%,100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Will you be my Valentine? 💕</h1>
+
+    <div class="btn-area" id="btnArea">
+        <button id="yesBtn">YES 💖</button>
+        <button id="noBtn">NO 😅</button>
+    </div>
+
+    <div class="result" id="result">
+       <img src="1000181494.jpg" alt="pookie shy">
+
+        <div class="caption">pookie got shy 🤭</div>
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const result = document.getElementById("result");
+    const btnArea = document.getElementById("btnArea");
+
+    function moveNoButton() {
+        const x = Math.random() * 200;
+        const y = Math.random() * 40;
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("touchstart", moveNoButton);
+
+    yesBtn.addEventListener("click", () => {
+        btnArea.style.display = "none";
+        result.style.display = "block";
+    });
+</script>
+
+</body>
+</html>
